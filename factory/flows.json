@@ -1,0 +1,47 @@
+{
+  "_comment": "BUILDER-OWNED. Steps the factory replays on the emulator. Each flow starts from a fresh launch. Step kinds: tap (visible text or content description), type (text into the focused field), back, wait_for (text must appear), shot (screenshot name, max 4 across all flows).",
+  "flows": [
+    {"name": "validation", "steps": [
+      {"wait_for": "Add Subscription"},
+      {"tap": "Add Subscription"},
+      {"wait_for": "New subscription"},
+      {"tap": "Save"},
+      {"wait_for": "Enter a valid price"},
+      {"shot": "01-validation"},
+      {"tap": "Cancel"},
+      {"wait_for": "Monthly total"}
+    ]},
+    {"name": "music", "steps": [
+      {"wait_for": "Add Subscription"},
+      {"tap": "Add Subscription"},
+      {"tap": "Name"},
+      {"type": "Music"},
+      {"tap": "Price"},
+      {"type": "10"},
+      {"tap": "Save"},
+      {"wait_for": "10.00 per month"},
+      {"wait_for": "$120.00"},
+      {"shot": "02-music"},
+      {"tap": "Add Subscription"},
+      {"tap": "Name"},
+      {"type": "Cloud"},
+      {"tap": "Price"},
+      {"type": "24"},
+      {"tap": "Yearly"},
+      {"tap": "Save"},
+      {"wait_for": "24.00 per year"},
+      {"wait_for": "$12.00"},
+      {"shot": "03-cloud"}
+    ]},
+    {"name": "delete", "steps": [
+      {"wait_for": "Music"},
+      {"tap": "Music"},
+      {"wait_for": "Edit subscription"},
+      {"tap": "Delete"},
+      {"wait_for": "Delete this subscription?"},
+      {"tap": "Yes"},
+      {"wait_for": "$2.00"},
+      {"shot": "04-after-delete"}
+    ]}
+  ]
+}

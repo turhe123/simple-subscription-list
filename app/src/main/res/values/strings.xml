@@ -1,0 +1,6 @@
+<resources>
+    <string name="app_name">Subscription List</string>
+    <string name="app_tagline">List every subscription you pay for and see your monthly and yearly total at a glance.</string>
+    <string name="donation_url">https://ko-fi.com/leodavidai</string>
+    <string name="source_url">https://github.com/turhe123/simple-subscription-list</string>
+</resources>
